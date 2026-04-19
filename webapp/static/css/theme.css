@@ -1,0 +1,112 @@
+/* ============================
+   Fintech Theme & Dark Mode
+   ============================ */
+
+:root {
+    --bg: #f9fafb;
+    --fg: #111827;
+    --card-bg: #ffffff;
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+
+    --money-in: #16a34a;
+    --money-out: #dc2626;
+}
+
+[data-theme="dark"] {
+    --bg: #020617;
+    --fg: #e5e7eb;
+    --card-bg: #020617;
+
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+}
+
+/* ============================
+   Base layout
+   ============================ */
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+/* Cards */
+.bank-card {
+    background-color: var(--card-bg);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: none;
+}
+
+/* Logo */
+.bank-logo {
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* Money indicators */
+.money-in {
+    color: var(--money-in);
+    font-weight: 600;
+}
+
+.money-out {
+    color: var(--money-out);
+    font-weight: 600;
+}
+
+.tx-icon {
+    margin-right: 0.25rem;
+}
+
+/* ============================
+   Animations
+   ============================ */
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tx-animated {
+    animation: slideFadeIn 0.35s ease-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.balance-animate {
+    animation: pulse 0.4s ease-out;
+}
+
+/* ============================
+   Dark mode toggle
+   ============================ */
+
+.dark-toggle {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 1.25rem;
+}

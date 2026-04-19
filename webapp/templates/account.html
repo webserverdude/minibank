@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% set title = "Account – Mini Bank" %}
+
+{% block content %}
+
+<!-- Balance card -->
+<div class="card bank-card mb-4 balance-animate">
+    <div class="card-body">
+        <span class="text-muted">Current balance</span>
+        <h3 class="mb-0">{{ user[2] }}</h3>
+    </div>
+</div>
+
+<!-- ✅ Balance over time chart -->
+<div class="card bank-card mb-4">
+    <div class="card-body">
+        <h6 class="mb-3">Balance over time</h6>
+        <canvas
+            id="balanceChart"
+            height="120"
+            data-labels='{{ chart_labels | tojson }}'
+            data-values='{{ chart_values | tojson }}'>
+        </canvas>
+
+    </div>
+</div>
+
+<h5>Transfer Money</h5>
+
+<form method="post" class="col-6 mb-4">
+    <select name="receiver" class="form-select mb-2" required>
+        {% for u in users %}
+            <option value="{{ u[0] }}">{{ u[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <input
+        name="amount"
+        class="form-control mb-2"
+        placeholder="Amount"
+        required
+    >
+
+    <button class="btn btn-primary">
+        Send
+    </button>
+</form>
+
+<h5>Transaction History</h5>
+
+<table class="table table-sm table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>From</th>
+            <th>To</th>
+            <th class="text-end">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in transactions %}
+        <tr class="tx-animated">
+            <td class="text-muted small">
+                {{ t[0][:19].replace("T", " ") }}
+            </td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td class="text-end {% if t[1] == user[1] %}money-out{% else %}money-in{% endif %}">
+                {% if t[1] == user[1] %}
+                    <span class="tx-icon">↗</span> − {{ t[3] }}
+                {% else %}
+                    <span class="tx-icon">↘</span> + {{ t[3] }}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
